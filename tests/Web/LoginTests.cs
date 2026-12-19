@@ -30,6 +30,15 @@ public class LoginTests : IDisposable
         Assert.Equal("Basic", answer.Headers.WwwAuthenticate.Single().Scheme);
     }
 
+    [Theory]
+    [InlineData("/", "js/dispatch.js")]
+    [InlineData("/roster.html", "<app-roster>")]
+    [InlineData("/statistics.html", "js/statistics.js")]
+    public async Task Every_page_shows_its_own_content(string url, string content)
+    {
+        Assert.Contains(content, await client.GetStringAsync(url));
+    }
+
     [Fact]
     public async Task Nothing_changes_without_login()
     {

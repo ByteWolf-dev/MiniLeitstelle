@@ -24,8 +24,8 @@ This is a learning project with invented data, not for real use.
 |---|---|
 | `src/Domain` | The rules for ambulances, emergencies and routes |
 | `src/Core` | Database, route service, simulation and statistics |
-| `src/Web` | API, login, pages and the background worker |
-| `src/Frontend` | Source of the Angular page |
+| `src/Web` | API, login and the background worker. `wwwroot` is made by the frontend build, do not edit it |
+| `src/Frontend` | All pages: Angular in `src`, plain HTML, CSS and JavaScript in `public` |
 | `tests` | Tests for the rules, the services and the whole API |
 
 ## Start
@@ -43,6 +43,8 @@ You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download) and S
 3. Start the app with `dotnet run` and open http://localhost:5080.
 
 The first start creates the database and fills it with test data.
+
+After a change in `src/Frontend`, run `npm install` (once) and `npm run build` there. This needs Node.js.
 
 Run the tests with `dotnet test` in the main folder. They need LocalDB too.
 
