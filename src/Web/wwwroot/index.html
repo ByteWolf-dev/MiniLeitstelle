@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitstelle Mini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Leitstelle Mini</h1>
+    <nav><a href="index.html" aria-current="page">Dispatch</a><a href="roster/">Duty roster</a><a href="statistics.html">Statistics</a></nav>
+    <p>Simulation only, not for real use</p>
+  </header>
+  <p id="message" role="alert"></p>
+
+  <main class="dispatch">
+    <section class="map-panel">
+      <div id="map" aria-label="Map of Linz with ambulances, emergencies and the hospital"></div>
+      <p class="hint">Click the map to choose the place of a new emergency.</p>
+    </section>
+
+    <div class="side">
+      <section>
+        <h2>New emergency</h2>
+        <form id="form">
+          <label class="wide">What happened? <input id="description" required maxlength="200"></label>
+          <label>Priority
+            <select id="priority">
+              <option value="1">1 urgent</option>
+              <option value="2" selected>2 normal</option>
+              <option value="3">3 low</option>
+            </select>
+          </label>
+          <label>Latitude <input id="lat" type="number" step="any" min="48.26" max="48.33" value="48.30600" required></label>
+          <label>Longitude <input id="lng" type="number" step="any" min="14.24" max="14.34" value="14.28600" required></label>
+          <div class="wide buttons">
+            <button>Create</button>
+            <button type="button" id="random" class="quiet">Random emergency</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Emergencies</h2>
+        <ul id="emergencies"></ul>
+      </section>
+
+      <section>
+        <h2>Ambulances</h2>
+        <p id="selected-text" class="hint"></p>
+        <ul id="vehicles"></ul>
+      </section>
+    </div>
+
+    <section class="full">
+      <h2>Last 10 finished</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>No.</th><th>Emergency</th><th>Priority</th><th>Ambulance</th><th>Result</th><th>Response time</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script type="module" src="js/dispatch.js"></script>
+</body>
+</html>

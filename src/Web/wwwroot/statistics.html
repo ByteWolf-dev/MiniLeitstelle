@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistics - Leitstelle Mini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Leitstelle Mini</h1>
+    <nav><a href="index.html">Dispatch</a><a href="roster/">Duty roster</a><a href="statistics.html" aria-current="page">Statistics</a></nav>
+    <p>Simulation only, not for real use</p>
+  </header>
+  <p id="message" role="alert"></p>
+
+  <main class="statistics">
+    <section class="full">
+      <h2>All emergencies</h2>
+      <dl id="totals"></dl>
+    </section>
+    <section class="full">
+      <h2>System since the start</h2>
+      <dl id="system"></dl>
+    </section>
+    <section>
+      <h2>By priority</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Priority</th><th>Emergencies</th><th>Average response</th></tr></thead>
+          <tbody id="priorities"></tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>By ambulance</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Ambulance</th><th>Missions</th><th>Average response</th></tr></thead>
+          <tbody id="vehicles"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/statistics.js"></script>
+</body>
+</html>

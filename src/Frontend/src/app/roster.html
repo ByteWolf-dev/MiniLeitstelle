@@ -1,0 +1,53 @@
+<p id="message" role="alert">{{ message() }}</p>
+
+<main>
+  <section>
+    <div class="days">
+      <button class="quiet" (click)="move(-1)" aria-label="Previous day">&lsaquo;</button>
+      <input type="date" aria-label="Day" [ngModel]="date()" (ngModelChange)="showDay($event)">
+      <button class="quiet" (click)="move(1)" aria-label="Next day">&rsaquo;</button>
+      <button class="quiet" (click)="showToday()">Today</button>
+      <button class="new" (click)="add()">New shift</button>
+    </div>
+
+    @if (edited(); as shift) {
+      <form (ngSubmit)="save(shift)">
+        <label>Type
+          <select name="type" [(ngModel)]="shift.type">
+            @for (type of types; track type) { <option>{{ type }}</option> }
+          </select>
+        </label>
+        <label>Start <input type="time" name="start" [(ngModel)]="shift.start" required></label>
+        <label>End <input type="time" name="end" [(ngModel)]="shift.end" required></label>
+        <label>Car <input name="car" [(ngModel)]="shift.car" maxlength="10"></label>
+        <label>Driver <input name="driver" [(ngModel)]="shift.driver" maxlength="20" required></label>
+        <label>Medic <input name="medic" [(ngModel)]="shift.medic" maxlength="20"></label>
+        <label>Third <input name="third" [(ngModel)]="shift.third" maxlength="20"></label>
+        <label>Fourth <input name="fourth" [(ngModel)]="shift.fourth" maxlength="20"></label>
+        <div class="buttons">
+          <button>Save</button>
+          <button type="button" class="quiet" (click)="edited.set(null)">Close</button>
+          @if (shift.id !== 0) {
+            <button type="button" class="quiet" (click)="remove(shift)">Delete</button>
+          }
+        </div>
+      </form>
+    }
+
+    <ul>
+      @for (shift of shifts(); track shift.id) {
+        <li [class.night]="shift.isNight">
+          <span class="badge" [class]="shift.type">{{ shift.type }}</span>
+          <div class="text">
+            <b>{{ shift.driver }} / {{ shift.medic || '-' }} / {{ shift.third || '-' }} / {{ shift.fourth || '-' }}</b>
+            <small>{{ shift.start.slice(0, 5) }} - {{ shift.end.slice(0, 5) }}</small>
+          </div>
+          @if (shift.car) { <b>Car {{ shift.car }}</b> }
+          <button class="quiet" (click)="edit(shift)" [attr.aria-label]="'Edit the shift of ' + shift.driver">Edit</button>
+        </li>
+      } @empty {
+        <li>Nobody is on duty on this day.</li>
+      }
+    </ul>
+  </section>
+</main>
